@@ -50,6 +50,17 @@ spec:ofd; type:dfn; text:client
 spec:ofd; type:dfn; text:downstream consumer
 </pre>
 
+<pre class=biblio>
+{
+  "GDPR": {
+    "title": "Regulation (EU) 2016/679 of the European Parliament and of the Council of 27 April 2016 (General Data Protection Regulation)",
+    "href": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+    "publisher": "European Union",
+    "date": "27 April 2016"
+  }
+}
+</pre>
+
 <h2 id="introduction">Introduction</h2>
 
 <em>This section is non-normative.</em>
