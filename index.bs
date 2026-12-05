@@ -6479,6 +6479,99 @@ identify private networks, devices, or resources, and SHOULD carry such files in
 the request instead. A host SHOULD retrieve file URLs only with the GET method
 and without credentials or cookies.
 
+<h3 id="priv-data-subject-rights">Rights of the People Behind Entities</h3>
+
+The person whom an [=entity=] identifies is not an [=operator=] and has no
+[=access token=], so the OFD interface offers that person no method to see,
+correct, or remove the records about them. Data protection law can nevertheless
+give that person the right to obtain a copy of those records, to have
+inaccurate records corrected, to have records erased, and to object to their
+processing. A host that holds records about people SHOULD provide a means
+outside the interface, described in its privacy notice, through which a person
+can exercise these rights, and SHOULD act on a request with the methods that
+this specification defines, such as Update Entity, Delete Entity, and Delete
+Evidence, together with the erasure of the [=audit log=] described in
+[[#record-deletion]].
+
+A request about an entity is itself a claim to be the person it identifies. A
+host SHOULD confirm that the requester controls the [=entity address=], for
+example by sending a confirmation to that address, before it discloses or
+removes records, so that a request cannot be used to learn about, or to clear
+the records of, an entity that belongs to someone else.
+
+Controlling an entity address does not show that the records about it are
+wrong, and the person most likely to ask for the removal of a [=blacklist
+record=] is the one it was made against. A request to exercise these rights
+MUST NOT by itself cause a host to lift, delete, or shorten an active blacklist
+record, to delete the [=reports=], [=evidence=], or [=file attachments=] that
+support it, to delete the [=entity=] it is made against, or to increase the
+[=reputation=] of that entity. A host MUST treat a request that disputes such a
+record as a request for review, as described in [[#priv-automated-decisions]],
+and MUST keep the record in effect while it is reviewed. A record that an
+[=operator=] upholds on review remains in effect; one that the operator finds
+unfounded is lifted or deleted with the methods this specification defines.
+Records that no longer support an active blacklist record or an open report,
+and that the host no longer needs under its retention policy, are not
+protected by this paragraph.
+
+<p class="note" role="note"><span class="marker">Note:</span> Data protection
+law generally permits this. Under the GDPR, for example, erasure is not owed
+for data that is still needed for the purpose for which it was collected, an
+objection does not prevail over compelling legitimate grounds such as
+preventing abuse of the services that rely on the host, and a person who
+contests the accuracy of a record can have its processing restricted only in
+ways that still allow it to be used to protect the rights of others. A host
+remains responsible for applying the law that applies to it to each request,
+and for telling the requester why a record was kept.</p>
+
+When a host discloses records in answer to a request, it SHOULD NOT disclose
+information about other people that the records contain, such as the content
+of messages sent by others, or the identity of the person who reported the
+entity where the host has not published it.
+
+<h3 id="priv-automated-decisions">Automated Decisions</h3>
+
+A [=downstream consumer=] that blocks a request because of an active
+[=blacklist record=] or a [=reputation=] score makes a decision about the
+person behind the [=entity=], and where no person reviewed the records it acted
+on, data protection law can treat that as an automated decision that the person
+is entitled to contest. The <code>automated</code> member of [=evidence=] and
+[=reports=], specified in [[#automated-records]], tells a consumer which of
+those records no person decided to create. A host SHOULD let a person ask for a
+review, by an operator, of automated reports and of the blacklist records they
+support, through the means described in [[#priv-data-subject-rights]]. The
+review is made by an operator with [=management permissions=], is not made by a
+[=bot operator=], and does not suspend the records under review. A host MAY
+limit how often it reviews records about the same entity, and MAY decline a
+request for review that raises nothing the operator did not already consider. A
+downstream consumer that blocks people on the strength of a host's records
+SHOULD tell them that it did so, where it can, and SHOULD offer them a way to
+contest the decision.
+
+<h3 id="priv-sensitive-information">Sensitive Information</h3>
+
+Evidence can reveal more about a person than the abuse it documents: a message
+can disclose their health, religion, political opinions, or sexual life, and a
+report of the <code>ILLEGAL_CONTENT</code> incident type alleges an offence.
+Data protection law commonly restricts the processing of such information more
+strictly than of other personal information. A host SHOULD keep evidence that it
+knows to contain such information confidential, as it keeps the evidence of
+<code>ILLEGAL_CONTENT</code> reports, and a [=client=] SHOULD NOT submit such
+information unless it is needed to document the abuse.
+
+<h3 id="priv-upstream-servers">Upstream Servers</h3>
+
+A host that consults its upstream servers, as specified in
+[[#upstream-servers]], discloses the entity identifiers and content of the
+request to the parties that operate them, which can be in other jurisdictions
+and are responsible for that data in their own right. A host SHOULD send to its
+upstream servers only what they need to answer it, SHOULD use as upstream
+servers only hosts whose privacy notice it has reviewed, and
+SHOULD name its upstream servers, or the parties that operate them, among the
+recipients listed in its own privacy notice. A host that is consulted as an
+upstream server treats what it receives as it treats any other request,
+including the content it stores under [[#priv-content-scanning]].
+
 <h3 id="priv-public-accessibility">Public Accessibility</h3>
 
 [[#public-accessibility|Public accessibility]] is a host decision. A host MAY
