@@ -6485,7 +6485,11 @@ and without credentials or cookies.
 expose any configurable domain of the [=federated database=] publicly, but it
 SHOULD consider the sensitivity of the records before doing so, and it SHOULD
 publish accurate accessibility information so that consumers can make informed
-choices.
+choices. Publishing a domain discloses its records to anyone, which data
+protection law treats as a processing of its own: a host SHOULD NOT make the
+[=entity registry=], [=evidence=], [=reports=], [=blacklist records=], or the
+[=audit log=] public where they identify people, unless the law that applies to
+it permits that disclosure and its privacy notice states it.
 
 A [=downstream consumer=] makes the final decision about how to treat an
 [=entity=]. The host is responsible for the integrity and access control of its
