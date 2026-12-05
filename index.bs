@@ -598,7 +598,18 @@ MAY retain them; a retained record keeps the UUID of the deleted record, or, in
 a member whose definition permits null, MAY have that member set to null. A
 [=client=] or [=downstream consumer=] MUST therefore expect that following a
 reference to a record yields a not-found error (HTTP 404). The [=audit log=]
-retains its entries for the deleted record.
+retains its entries for the deleted record, except as follows.
+
+A host MAY erase the personal information that the [=audit log=] holds about a
+deleted record when the law that applies to the host, or the retention policy it
+documents as described in [[#priv-data-minimization]], requires it, for example
+when it deletes the records of an [=entity=] at the request of the person the
+entity identifies. To do so, the host MAY delete the audit log entries of the
+record, or MAY keep them with the members that reference the record set to null
+and the <code>message</code> member replaced by a text that does not identify
+the entity or the content of the record. A [=client=] or [=downstream
+consumer=] MUST NOT rely on the audit log to hold an entry, a reference, or a
+message about a deleted record.
 
 A host that deletes a [=file attachment=] record, including one deleted together
 with its [=evidence=], MUST also delete the stored file. A file attachment that
