@@ -1531,6 +1531,25 @@ response=] if any preceding step failed. A host MUST NOT emit a [=success
 response=] when any step failed, and MUST NOT disclose implementation details in
 an error response.
 
+<h3 id="upstream-servers">Upstream Servers</h3>
+
+A [=host=] MAY act as a client of other hosts, its upstream servers, and combine
+their assessment with its own: it MAY scan content and query entities on its
+upstream servers and take their results into account in the scan results,
+risk score and suggested action of its own responses, and MAY forward the
+reports submitted to it. The responses of the host keep the form specified for
+each [=method=]; [=records=] of an upstream server, such as its blacklist
+records, are not returned as records of the host. A host MUST NOT forward
+confidential evidence, or evidence about a [=telephone entity=], to an upstream
+server, and an upstream server that fails or does not respond in time MUST NOT
+cause the request to the host to fail.
+
+A host sends the `X-OFD-Upstream` request header with every request it makes to
+an upstream server. A host that receives a request carrying this header SHOULD
+NOT consult its own upstream servers for that request, so that hosts configured
+as each other's upstream servers do not consult each other without end. The
+header has no other effect.
+
 <h3 id="rate-limiting">Rate Limiting</h3>
 
 A [=host=] MAY limit the rate at which it accepts requests, to protect itself
