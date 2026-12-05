@@ -584,7 +584,8 @@ history of an [=entity=] can be traced after the fact.
 A [=host=] keeps the history of its [=federated database=]: every record
 preserves when it was created and last changed, and the [=audit log=]
 preserves what was done to the database and by whom, even after the affected
-records change or are removed. A [=host=] publishes telemetry about its
+records change or are removed, except where the host erases personal
+information as specified in [[#record-deletion]]. A [=host=] publishes telemetry about its
 [=federated database=], including record counts and any public-accessibility
 information it chooses to expose, through the information surface. A
 [=downstream consumer=] can use this information to determine what is available.
