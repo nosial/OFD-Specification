@@ -1673,7 +1673,8 @@ members of a [=ServerInformation=] object are:
   </thead>
   <tbody>
     <tr><td><code>name</code></td><td>string</td><td>The name of the host.</td></tr>
-    <tr><td><code>api_version</code></td><td>string</td><td>The [=interface version=] implemented by the host, as specified in [[#versioning]]. A host implementing this version of the specification reports <code>2.2</code>.</td></tr>
+    <tr><td><code>api_version</code></td><td>string</td><td>The [=interface version=] implemented by the host, as specified in [[#versioning]]. A host implementing this version of the specification reports <code>2.3</code>.</td></tr>
+    <tr><td><code>privacy_policy</code></td><td>string or null</td><td>The absolute HTTP or HTTPS URL [[!RFC3986]] of the privacy notice of the host, as specified in [[#priv-data-protection-law]]; null when the host does not publish one. Introduced in version <code>2.3</code>.</td></tr>
     <tr><td><code>public_audit_logs</code></td><td>boolean</td><td>Whether the audit log domain is publicly accessible.</td></tr>
     <tr><td><code>public_evidence</code></td><td>boolean</td><td>Whether the evidence domain is publicly accessible.</td></tr>
     <tr><td><code>public_blacklist</code></td><td>boolean</td><td>Whether the blacklist domain is publicly accessible.</td></tr>
