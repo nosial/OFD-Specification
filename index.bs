@@ -156,10 +156,15 @@ design, deployment technology, and content classification mechanism of a
 requests and responses it produces conform to this specification; the
 definition of what content is malicious, since hosts define their own policies,
 tags, and assessments; the user interfaces and operational tooling around a
-host; and inter-host synchronization and replication, since this specification
+host; inter-host synchronization and replication, since this specification
 defines only the interface a host exposes, and the ways in which hosts consume
 each other's data as [=downstream consumers=] are the same interfaces, used
-openly.
+openly; and the obligations that data protection law places on the party
+operating a host, client, or downstream consumer, such as the lawful basis for
+processing, the transfer of personal data between jurisdictions, and the
+appointment of representatives, since they depend on that party and its
+jurisdiction rather than on the protocol, as described in
+[[#priv-data-protection-law]].
 
 <h2 id="conformance">Conformance</h2>
 
