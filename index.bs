@@ -520,8 +520,8 @@ carrying the <code>file_urls</code> member introduced in version
 
 <p class="note" role="note"><span class="marker">Note:</span> A host that
 does not publish a member of the [=ServerInformation=] object introduced in a
-later minor version, such as <code>max_scan_files</code>, implements an earlier
-minor version.</p>
+later minor version, such as <code>max_scan_files</code> or
+<code>privacy_policy</code>, implements an earlier minor version.</p>
 
 <h2 id="data-model">Data Model</h2>
 
