@@ -6409,6 +6409,15 @@ and evidence metadata can carry arbitrary attributes about the people behind an
 entity; a host SHOULD keep entity metadata private, which is the case unless it
 publishes <code>public_entity_metadata</code> as true.
 
+A retention policy SHOULD state how long the host keeps each kind of record, and
+SHOULD be published in the privacy notice of the host described in
+[[#priv-data-protection-law]]. A host SHOULD NOT keep [=evidence=] and
+[=file attachments=] longer than the [=reports=] and [=blacklist records=]
+they support, and SHOULD NOT keep automated evidence that supports no report or
+blacklist record longer than it needs to maintain [=reputation=]. A host that
+removes records under its policy MAY also erase the personal information of the
+[=audit log=] about them, as specified in [[#record-deletion]].
+
 <h3 id="priv-operator-records">Operator Records</h3>
 
 [=Operator=] records are public: any requester can read an operator's name,
