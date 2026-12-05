@@ -6363,6 +6363,40 @@ rate at which a requester can look up telephone entities individually, as
 described in [[#sec-resource-exhaustion]], so that the numbers it holds records
 about cannot be discovered by trying them all.
 
+<h3 id="priv-data-protection-law">Data Protection Law</h3>
+
+The [=records=] of a [=federated database=] are, for the most part, records
+about people: the addresses that identify them, what they sent, and what was
+decided about them. The party that operates a [=host=] decides why and how
+these records are processed, and is therefore usually responsible for them
+under data protection law, such as the General Data Protection Regulation of the
+European Union [[GDPR]]. The same can hold for the party operating a [=client=]
+that collects content, or a [=downstream consumer=] that acts on records.
+
+<p class="note" role="note"><span class="marker">Note:</span> Whether such a
+law applies depends on whose data is processed, not on where a host is
+located. The GDPR, for example, applies to a party outside the European Union
+that monitors the behaviour of people in the Union, and keeping records of
+their messages, reports, reputation, and blacklisting is such monitoring.
+Locating a host in another jurisdiction does not remove that obligation; it can
+add others, such as safeguards for the transfer of personal data out of the
+Union, or the appointment of a representative in it. These obligations fall on
+the party operating the host and are outside the scope of this specification,
+which provides the means described in this section but does not by itself make
+a host compliant with any law.</p>
+
+A host that holds records about people SHOULD publish a privacy notice, and
+SHOULD publish its URL as the <code>privacy_policy</code> member of its
+[=ServerInformation=] object. The notice SHOULD state who operates the host and
+how to contact them, the purposes for which the host processes records, the
+retention policy described in [[#priv-data-minimization]], the parties to which
+the host discloses records, including its upstream servers as described in
+[[#priv-upstream-servers]], and how a person exercises the rights described in
+[[#priv-data-subject-rights]]. A host that publishes no notice publishes
+<code>privacy_policy</code> as null. A [=client=] or [=downstream consumer=]
+that relies on a host for decisions about the people it serves SHOULD read the
+privacy notice of the host before doing so.
+
 <h3 id="priv-data-minimization">Data Minimization and Retention</h3>
 
 The protocol does not require a host to collect personal information beyond
