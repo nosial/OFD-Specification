@@ -32,8 +32,8 @@ Default Ref Status: current
   identifies the current revision. It is not a W3C Recommendation and has not
   been endorsed by the W3C or by any other standards body.</p>
 
-  <p>This revision defines version 2.2 of the OFD interface. Version 2.2 is
-  backward compatible with versions 2.1 and 2.0; version 2.0, as a new major
+  <p>This revision defines version 2.3 of the OFD interface. Version 2.3 is
+  backward compatible with versions 2.2, 2.1 and 2.0; version 2.0, as a new major
   version, is not backward compatible with version 1.x, as specified in
   [[#versioning]]. It defines the architecture, data model, host policy,
   identification, protocol fundamentals, interface methods, telemetry, and
