@@ -4,9 +4,36 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
-## [2.2-R1] - Ongoing
+## [2.3] - 2026-12-24
 
-This is an ongoing update
+hosts report `2.3` as the `api_version`, and it is backward compatible with 2.2, 2.1 and 2.0. It adds the means a host
+needs to meet data protection law such as the GDPR, which applies to a host that keeps records about people in the EU
+wherever the host is located.
+
+### Added
+- An Upstream Servers section. A host may consult other hosts, its upstream servers, when it scans content and queries
+  entities, and may forward the reports submitted to it, but never confidential evidence or evidence about a telephone
+  entity. It sends the `X-OFD-Upstream` header with every such request, and a host receiving that header should not
+  consult its own upstream servers. An upstream server that fails does not make the request fail.
+- A `privacy_policy` member of the ServerInformation object: the URL of the host's privacy notice, or null.
+- A host may erase the personal information the audit log holds about a deleted record, by deleting its entries or by
+  setting their references to null and replacing their message. Clients must not rely on the audit log keeping them.
+- Privacy considerations on data protection law, the rights of the people behind entities (handled outside the
+  interface, after confirming the requester controls the entity address), automated decisions, sensitive information,
+  and upstream servers.
+- A privacy request cannot be used to escape a blacklist. A request must not by itself lift, delete or shorten an
+  active blacklist record, delete the reports, evidence, attachments or entity behind it, or raise the entity's
+  reputation. A dispute is handled as a review by a person with management permissions, never by a bot operator, and
+  the record stays in effect during the review. A host may limit repeated reviews, and answers to access requests
+  should not reveal information about other people.
+- Legal obligations such as the lawful basis for processing, international transfers and representatives are out of
+  scope: they fall on the party operating a host, client or downstream consumer.
+
+### Changed
+- The Data Minimization and Retention considerations ask a host to publish its retention periods, and not to keep
+  evidence longer than the reports and blacklist records it supports.
+- The Public Accessibility considerations ask a host not to make records that identify people public unless the law
+  that applies to it permits that and its privacy notice says so.
 
 
 ## [2.2] - 2026-10-30
